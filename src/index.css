@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@keyframes philippBounceDown {
+  0%, 48%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+  70% {
+    transform: translateY(0px);
+  }
+}
+
+@keyframes philippRedFlash {
+  0%, 48%, 100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.95;
+  }
+  70% {
+    opacity: 0;
+  }
+}
+
+.philipp-container {
+  animation: philippBounceDown 1s infinite;
+}
+
+.philipp-red-overlay {
+  animation: philippRedFlash 1s infinite;
+}
+
+.fullscreen-video-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: black;
+}
+
+.fullscreen-video-container iframe {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100vw;
+  height: 56.25vw;
+  min-height: 100vh;
+  min-width: 177.77vh;
+  transform: translate(-50%, -50%);
+  border: none;
+}

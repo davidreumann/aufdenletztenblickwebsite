@@ -1,0 +1,7 @@
+{
+  "name": "Auf den letzten Blick",
+  "description": "Offizielle Website zum Film Auf den letzten Blick",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
+
