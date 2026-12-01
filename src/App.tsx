@@ -36,7 +36,7 @@ export default function App() {
   };
 
   return (
-    <div className="h-screen w-screen bg-zinc-950 text-zinc-900 font-['Inter',sans-serif] selection:bg-yellow-400 selection:text-black flex flex-col relative overflow-hidden">
+    <div className="min-h-[100dvh] w-screen bg-zinc-950 text-zinc-900 font-['Inter',sans-serif] selection:bg-yellow-400 selection:text-black flex flex-col relative overflow-x-hidden">
       {/* 6-Second Loading Screen covering full screen */}
       {isLoading && (
         <div className="fixed inset-0 z-[100] bg-zinc-950 flex flex-col items-center justify-center text-white transition-opacity duration-1000">
@@ -50,10 +50,10 @@ export default function App() {
         </div>
       )}
 
-      {/* Background layer 1: YouTube preview playing WITHOUT blur/scale/opacity filters to prevent cut stuttering */}
-      <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none bg-black">
+      {/* Background layer 1: YouTube preview playing with minimal blur (2px) covering full viewport */}
+      <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none bg-black">
         <iframe
-          className="absolute top-1/2 left-1/2 w-[240vw] h-[240vh] md:w-[160vw] md:h-[160vh] -translate-x-1/2 -translate-y-1/2 pointer-events-none"
+          className="absolute top-1/2 left-1/2 w-[350vw] h-[350vh] -translate-x-1/2 -translate-y-1/2 pointer-events-none filter blur-[2px]"
           src="https://www.youtube.com/embed/j7vRw1Yf84s?autoplay=1&mute=1&controls=0&disablekb=1&loop=1&playlist=j7vRw1Yf84s&playsinline=1&enablejsapi=1&rel=0&vq=hd1080&hd=1"
           title="Background YouTube Preview"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -61,11 +61,11 @@ export default function App() {
       </div>
 
       {/* White transparency filter (40%) over the YouTube preview to make it brighter as requested */}
-      <div className="absolute inset-0 bg-white/40 pointer-events-none z-5" />
+      <div className="fixed inset-0 bg-white/40 pointer-events-none z-5" />
 
       {/* Background layer 2: New Background Image overlay */}
       <div 
-        className="absolute inset-0 bg-cover bg-center z-10 filter brightness-95"
+        className="fixed inset-0 bg-cover bg-center z-10 filter brightness-95 pointer-events-none"
         style={{
           backgroundImage: `url("https://lh3.googleusercontent.com/pw/AP1GczOtOb0zKK8Jq2CakENx1sk45Wh6fMDsx-c4eK1IwcVNh9-ZVLDsj5K_YRpeJGhR9BxTHf90uGQyG9dnZbWtMHc9unkl7C-Aw5wi8rT1M84_GdZ5LHpNEV9x74yteWJg1nqQ2oBf-Vb_R6x7hJv4O7Cs=w3840-h2160-s-no-gm?authuser=1")`
         }}
@@ -556,7 +556,7 @@ export default function App() {
       )}
 
       {/* Footer Bar (Instagram left, Impressum & Datenschutz right) */}
-      <footer className="w-full bg-[#ede8dc] border-t border-zinc-300 py-3 px-6 z-30 shrink-0">
+      <footer className="w-full bg-[#ede8dc]/85 backdrop-blur-md border-t border-zinc-300 py-3 px-6 z-30 shrink-0 mt-auto">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4 text-xs md:text-sm font-medium text-zinc-700">
           <div className="flex items-center gap-2">
             <a
