@@ -32,22 +32,26 @@
   animation: philippRedFlash 1s infinite;
 }
 
+@keyframes loadingProgress {
+  0% { width: 0%; }
+  100% { width: 100%; }
+}
+
 .fullscreen-video-container {
   position: relative;
   width: 100vw;
   height: 100vh;
   overflow: hidden;
   background: black;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .fullscreen-video-container iframe {
-  position: absolute;
-  top: 50%;
-  left: 50%;
   width: 100vw;
-  height: 56.25vw;
-  min-height: 100vh;
-  min-width: 177.77vh;
-  transform: translate(-50%, -50%);
+  height: calc(100vw * 9 / 16);
+  max-height: 100vh;
+  max-width: calc(100vh * 16 / 9);
   border: none;
 }

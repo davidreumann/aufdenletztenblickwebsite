@@ -8,10 +8,19 @@ import { Instagram, ArrowLeft, Play, Film, ExternalLink } from 'lucide-react';
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState<'home' | 'impressum' | 'datenschutz' | 'trailer'>('home');
+  const [isLoading, setIsLoading] = useState(true);
 
   // Separate links configuration co-specified by user
   const TRAILER_URL = "https://youtu.be/j7vRw1Yf84s?vq=hd1080"; 
   const FULL_MOVIE_URL = "https://www.youtube.com/watch?v=j7vRw1Yf84s&vq=hd1080"; // REPLACE WITH FULL MOVIE LINK ONCE RELEASED
+
+  // 6-second loading screen timer
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setIsLoading(false);
+    }, 6000);
+    return () => clearTimeout(timer);
+  }, []);
 
   // Scroll to top when page changes
   useEffect(() => {
@@ -28,10 +37,23 @@ export default function App() {
 
   return (
     <div className="h-screen w-screen bg-zinc-950 text-zinc-900 font-['Inter',sans-serif] selection:bg-yellow-400 selection:text-black flex flex-col relative overflow-hidden">
+      {/* 6-Second Loading Screen covering full screen */}
+      {isLoading && (
+        <div className="fixed inset-0 z-[100] bg-zinc-950 flex flex-col items-center justify-center text-white transition-opacity duration-1000">
+          <div className="text-2xl md:text-5xl font-black font-['Special_Elite',cursive] tracking-wider mb-6 animate-pulse text-yellow-400">
+            aufdenletztenBlick
+          </div>
+          <div className="w-64 h-1.5 bg-zinc-800 rounded-full overflow-hidden shadow-inner">
+            <div className="h-full bg-yellow-400 rounded-full animate-[loadingProgress_6s_ease-in-out_forwards]"></div>
+          </div>
+          <p className="text-xs text-zinc-500 mt-4 font-mono tracking-widest uppercase">loading y2k movie project</p>
+        </div>
+      )}
+
       {/* Background layer 1: YouTube preview playing WITHOUT blur/scale/opacity filters to prevent cut stuttering */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none bg-black">
         <iframe
-          className="absolute top-1/2 left-1/2 w-[160vw] h-[160vh] -translate-x-1/2 -translate-y-1/2 pointer-events-none"
+          className="absolute top-1/2 left-1/2 w-[240vw] h-[240vh] md:w-[160vw] md:h-[160vh] -translate-x-1/2 -translate-y-1/2 pointer-events-none"
           src="https://www.youtube.com/embed/j7vRw1Yf84s?autoplay=1&mute=1&controls=0&disablekb=1&loop=1&playlist=j7vRw1Yf84s&playsinline=1&enablejsapi=1&rel=0&vq=hd1080&hd=1"
           title="Background YouTube Preview"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -51,8 +73,8 @@ export default function App() {
 
       {currentPage === 'home' && (
         <main className="flex-1 relative z-20 overflow-hidden">
-          {/* Two buttons at ~81% from top, side-by-side, turquoise-lighter blue background */}
-          <div className="absolute top-[81%] left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-row items-center gap-4 md:gap-6 w-full max-w-xl justify-center px-4">
+          {/* Two buttons at top-[84%] on mobile, top-[81%] on desktop, side-by-side */}
+          <div className="absolute top-[84%] md:top-[81%] left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-row items-center gap-4 md:gap-6 w-full max-w-xl justify-center px-4">
             <button
               onClick={handleOpenTrailer}
               className="py-3 px-6 md:py-4 md:px-8 bg-[#0284c7] hover:bg-[#0369a1] text-yellow-300 font-bold rounded-xl transition-all shadow-2xl flex items-center justify-center gap-2.5 group text-sm md:text-base border border-cyan-300/50 backdrop-blur-md cursor-pointer hover:scale-105 active:scale-95"
@@ -73,19 +95,26 @@ export default function App() {
         </main>
       )}
 
-      {/* Fullscreen Trailer View without letterboxing */}
+      {/* Trailer View with space around it on desktop, clicking backdrop returns to landing page, blurred background */}
       {currentPage === 'trailer' && (
-        <div className="fixed inset-0 z-50 bg-black flex flex-col">
-          <div className="absolute top-4 left-4 z-50">
-            <button
-              onClick={() => setCurrentPage('home')}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-zinc-900/80 text-white rounded-lg hover:bg-zinc-800 transition-colors font-medium text-sm shadow-lg backdrop-blur-sm border border-zinc-700 cursor-pointer"
-            >
-              <ArrowLeft className="w-4 h-4" /> Zurück
-            </button>
-          </div>
-          <div className="fullscreen-video-container">
+        <div 
+          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 md:p-12 cursor-pointer"
+          onClick={() => setCurrentPage('home')}
+        >
+          <div 
+            className="relative w-full max-w-4xl aspect-video bg-black rounded-2xl overflow-hidden shadow-2xl border border-zinc-700/50 cursor-default"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="absolute top-4 left-4 z-50">
+              <button
+                onClick={() => setCurrentPage('home')}
+                className="inline-flex items-center gap-2 px-4 py-2 bg-zinc-900/90 text-white rounded-lg hover:bg-zinc-800 transition-colors font-medium text-sm shadow-lg backdrop-blur-sm border border-zinc-700 cursor-pointer"
+              >
+                <ArrowLeft className="w-4 h-4" /> Zurück
+              </button>
+            </div>
             <iframe
+              className="w-full h-full border-none"
               src="https://www.youtube.com/embed/j7vRw1Yf84s?autoplay=1&rel=0&controls=1&vq=hd1080&hd=1"
               title="Auf den letzten Blick - Official Trailer"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
