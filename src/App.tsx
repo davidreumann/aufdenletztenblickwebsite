@@ -31,7 +31,36 @@ export default function App() {
     setCurrentPage('trailer');
   };
 
+  const FULL_MOVIE_ID = "PgNlDv_ZEk4";
+
+  // Öffnet auf Handys direkt die YouTube-App (auch aus dem Instagram-Browser).
+  // Klappt das nicht, wird nach kurzer Zeit die normale YouTube-Seite geöffnet.
   const handleOpenFullMovie = () => {
+    const ua = navigator.userAgent || '';
+    const isAndroid = /Android/i.test(ua);
+    const isIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+
+    if (isAndroid) {
+      window.location.href =
+        `intent://www.youtube.com/watch?v=${FULL_MOVIE_ID}#Intent;package=com.google.android.youtube;scheme=https;` +
+        `S.browser_fallback_url=${encodeURIComponent(FULL_MOVIE_URL)};end`;
+      return;
+    }
+
+    if (isIOS) {
+      let appOpened = false;
+      const onHide = () => { if (document.hidden) appOpened = true; };
+      document.addEventListener('visibilitychange', onHide);
+      window.addEventListener('pagehide', onHide);
+      window.location.href = `youtube://www.youtube.com/watch?v=${FULL_MOVIE_ID}`;
+      setTimeout(() => {
+        document.removeEventListener('visibilitychange', onHide);
+        window.removeEventListener('pagehide', onHide);
+        if (!appOpened && !document.hidden) window.location.href = FULL_MOVIE_URL;
+      }, 1500);
+      return;
+    }
+
     window.open(FULL_MOVIE_URL, '_blank');
   };
 
