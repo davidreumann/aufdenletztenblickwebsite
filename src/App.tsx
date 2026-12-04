@@ -12,7 +12,7 @@ export default function App() {
 
   // Separate links configuration co-specified by user
   const TRAILER_URL = "https://youtu.be/j7vRw1Yf84s?vq=hd1080"; 
-  const FULL_MOVIE_URL = "https://www.youtube.com/watch?v=j7vRw1Yf84s&vq=hd1080"; // REPLACE WITH FULL MOVIE LINK ONCE RELEASED
+  const FULL_MOVIE_URL = "https://www.youtube.com/watch?v=PgNlDv_ZEk4";
 
   // 6-second loading screen timer
   useEffect(() => {
